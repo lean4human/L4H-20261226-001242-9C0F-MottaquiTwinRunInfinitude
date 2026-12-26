@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "semiprimes",
+      "id": "semiprime",
+      "lean_fragment": "∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R = r^2",
+      "id": "square",
+      "lean_fragment": "mkSemiprime (r ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R, R+1, R+2",
+      "id": "run",
+      "lean_fragment": "mkSemiprime (r ^ 2) ∧ mkSemiprime (r ^ 2 + 1) ∧ mkSemiprime (r ^ 2 + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r and r+2 are both terms of A179502",
+      "id": "paired",
+      "lean_fragment": "0 < r ∧ mkRun r ∧ mkRun (r + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R' = (r+2)^2",
+      "id": "second",
+      "lean_fragment": "mkRun (r + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is unknown if this sequence is infinite.",
+      "id": "unbounded",
+      "lean_fragment": "∀ B : ℕ, ∃ r : ℕ, B < r ∧ mkTwins r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3803750082800234fa9a5350bbac9d60335b010e",
+  "reading": {
+    "en": {
+      "contribution": "An affirmative answer would give infinitely many twin primes with four additional simultaneous primality conditions.",
+      "credit": "Mottaqui Karim raised this question in the second revision of A401114, pairing terms of Zak Seidov’s A179502 at distance two.",
+      "motivation": "Twin primes make the two squares semiprimes. The four integers following those squares must also be semiprimes.",
+      "statement": "A semiprime is a product of two primes, which may be equal. Let $T$ consist of all positive integers $r$ such that for each $t\\in\\{r,r+2\\}$ the three numbers $t^2,t^2+1,t^2+2$ are all semiprimes.\n\nIs the set $T$ infinite?",
+      "title": "Do infinitely many twin prime pairs start two runs of semiprimes at their squares?"
+    },
+    "zh": {
+      "contribution": "肯定回答将给出无穷多对同时满足四个额外素性条件的孪生素数。",
+      "credit": "Mottaqui Karim 在 A401114 第二版提出这一问题，要求 Zak Seidov 的 A179502 中两项相差二。",
+      "motivation": "孪生素数的两个平方都是半素数。这里还要求每个平方之后的两个整数也都是半素数。",
+      "statement": "半素数是两个素数的乘积，两个素数可以相同。设 $T$ 是满足下述条件的所有正整数 $r$ 组成的集合。对 $t\\in\\{r,r+2\\}$ 中的每个数，$t^2,t^2+1,t^2+2$ 都是半素数。\n\n集合 $T$ 是否为无限集？",
+      "title": "是否有无穷多对孪生素数的平方各自引出三个连续半素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-001242-9C0F-MottaquiTwinRunInfinitude",
+  "review_scope": {
+    "boundary_cases": "Strictly exceeding every natural bound expresses infinitude for a subset of the positive integers. There is no density or rate requirement.",
+    "correspondence": {
+      "conclusion": "For every natural bound a larger member exists.",
+      "correspondence": "The single run test starts at the square of its input. Applying it at the smaller base and again at the base larger by two gives precisely the two occurrences required in the source.",
+      "definitions": "Positive integer bases, natural prime factors with repetition allowed, and a triple of consecutive integers at each square.",
+      "hypotheses": "The two runs must occur for the same $r$. No upper bound on $r$ is imposed.",
+      "reviewer": "site-review-ZO4KJP3XPVsv2nI5oI6eSKgntOjWYbgn_T2fEs8-NIA",
+      "scope": "Strictly exceeding every natural bound expresses infinitude for a subset of the positive integers. There is no density or rate requirement.",
+      "source_statement": "A semiprime is a product of two primes, which may be equal. Let $T$ consist of all positive integers $r$ such that for each $t\\in\\{r,r+2\\}$ the three numbers $t^2,t^2+1,t^2+2$ are all semiprimes.\n\nIs the set $T$ infinite?"
+    },
+    "dependencies": "Natural numbers, primality, multiplication, powers, order, divisibility, remainder and finite lists.",
+    "domains": "Positive integer bases, natural prime factors with repetition allowed, and a triple of consecutive integers at each square.",
+    "nonvacuity": "The worked example on line ten is a member of the set. Each numerical equality and prime in it was checked.",
+    "preparer": "site-publication-3803750082800234fa9a5350bbac9d60335b010e",
+    "reviewer": "site-review-ZO4KJP3XPVsv2nI5oI6eSKgntOjWYbgn_T2fEs8-NIA",
+    "source_sha256": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539",
+    "target_digest": "ce2329746dafeb6da7985ef43b62715ac667b0fb7bb384ba934cfd6934385764"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mottaqui Karim"
+    ],
+    "locator": "Mottaqui Karim, OEIS A401114, revision seven, lines five and six, the membership rule, and line nine, final comment on infinitude.",
+    "path": "README.md",
+    "prior_credit": "Mottaqui Karim raised this question in the second revision of A401114, pairing terms of Zak Seidov’s A179502 at distance two.",
+    "revision": "3803750082800234fa9a5350bbac9d60335b010e",
+    "sha256": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539"
+  },
+  "source_digest": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539",
+  "sources": {
+    "README.md": {
+      "sha256": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\n\ndef mkSemiprime (n : ℕ) : Prop :=\n  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p * q\n\ndef mkRun (r : ℕ) : Prop :=\n  mkSemiprime (r ^ 2) ∧ mkSemiprime (r ^ 2 + 1) ∧ mkSemiprime (r ^ 2 + 2)\n\ndef mkTwins (r : ℕ) : Prop :=\n  0 < r ∧ mkRun r ∧ mkRun (r + 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ r : ℕ, B < r ∧ mkTwins r\n",
+    "state": "preparing",
+    "target_digest": "ce2329746dafeb6da7985ef43b62715ac667b0fb7bb384ba934cfd6934385764"
+  },
+  "target_id": "proposition"
+}
