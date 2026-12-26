@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ce2329746dafeb6da7985ef43b62715ac667b0fb7bb384ba934cfd6934385764",
-      "source": {
-        "revision": "3803750082800234fa9a5350bbac9d60335b010e",
-        "path": "README.md",
-        "sha256": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539",
-        "authors": [
-          "Mottaqui Karim"
-        ],
-        "locator": "Mottaqui Karim, OEIS A401114, revision seven, lines five and six, the membership rule, and line nine, final comment on infinitude.",
-        "prior_credit": "Mottaqui Karim raised this question in the second revision of A401114, pairing terms of Zak Seidov’s A179502 at distance two."
-      },
       "reading": {
         "en": {
           "statement": "A semiprime is a product of two primes, which may be equal. Let $T$ consist of all positive integers $r$ such that for each $t\\in\\{r,r+2\\}$ the three numbers $t^2,t^2+1,t^2+2$ are all semiprimes.\n\nIs the set $T$ infinite?",
@@ -35,7 +23,43 @@
           "title": "是否有无穷多对孪生素数的平方各自引出三个连续半素数",
           "value": "肯定回答将给出无穷多对同时满足四个额外素性条件的孪生素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Strictly exceeding every natural bound expresses infinitude for a subset of the positive integers. There is no density or rate requirement.",
+        "correspondence": {
+          "conclusion": "For every natural bound a larger member exists.",
+          "correspondence": "The single run test starts at the square of its input. Applying it at the smaller base and again at the base larger by two gives precisely the two occurrences required in the source.",
+          "definitions": "Positive integer bases, natural prime factors with repetition allowed, and a triple of consecutive integers at each square.",
+          "hypotheses": "The two runs must occur for the same $r$. No upper bound on $r$ is imposed.",
+          "reviewer": "site-review-ZO4KJP3XPVsv2nI5oI6eSKgntOjWYbgn_T2fEs8-NIA",
+          "scope": "Strictly exceeding every natural bound expresses infinitude for a subset of the positive integers. There is no density or rate requirement.",
+          "source_statement": "A semiprime is a product of two primes, which may be equal. Let $T$ consist of all positive integers $r$ such that for each $t\\in\\{r,r+2\\}$ the three numbers $t^2,t^2+1,t^2+2$ are all semiprimes.\n\nIs the set $T$ infinite?"
+        },
+        "dependencies": "Natural numbers, primality, multiplication, powers, order, divisibility, remainder and finite lists.",
+        "domains": "Positive integer bases, natural prime factors with repetition allowed, and a triple of consecutive integers at each square.",
+        "evidence": {
+          "audit_sha256": "5be6206c08e6a224791956e59d49a9dd6b99752331c0364f74246624b1293653",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c1a6ac78ad0a4d566d2a32f62edc85eddf53ba371f5c61d56dd7f752d58181e"
+        },
+        "nonvacuity": "The worked example on line ten is a member of the set. Each numerical equality and prime in it was checked.",
+        "preparer": "site-publication-3803750082800234fa9a5350bbac9d60335b010e",
+        "reviewer": "site-review-ZO4KJP3XPVsv2nI5oI6eSKgntOjWYbgn_T2fEs8-NIA",
+        "source_sha256": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539",
+        "target_digest": "ce2329746dafeb6da7985ef43b62715ac667b0fb7bb384ba934cfd6934385764"
+      },
+      "source": {
+        "authors": [
+          "Mottaqui Karim"
+        ],
+        "locator": "Mottaqui Karim, OEIS A401114, revision seven, lines five and six, the membership rule, and line nine, final comment on infinitude.",
+        "path": "README.md",
+        "prior_credit": "Mottaqui Karim raised this question in the second revision of A401114, pairing terms of Zak Seidov’s A179502 at distance two.",
+        "revision": "3803750082800234fa9a5350bbac9d60335b010e",
+        "sha256": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539"
+      },
+      "state": "ready",
+      "target_digest": "ce2329746dafeb6da7985ef43b62715ac667b0fb7bb384ba934cfd6934385764"
     }
   }
 }
