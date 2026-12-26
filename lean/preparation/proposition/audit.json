@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The values zero and one cannot be products of two primes, while prime squares are admitted.",
+      "clause": "semiprime",
+      "conclusion": "The equality witnesses an exact product of two primes with multiplicity.",
+      "definitions": "The product is exact and the factors need not differ, matching A001358.",
+      "dependencies": "Mathlib supplies Nat.Prime, natural multiplication and equality. No separate factoring assertion is assumed.",
+      "hypotheses": "Both factors must satisfy Nat.Prime, so neither may be zero or one.",
+      "nonvacuity": "The natural input four satisfies the definition with two factors both equal to two.",
+      "quantifiers": "For each natural input the two prime factors are existentially quantified.",
+      "scope_and_credit": "The convention is the first comment of the pinned A001358 entry by N. J. A. Sloane and R. K. Guy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The squares zero and one fail the prime-product requirement, regardless of their successors.",
+      "clause": "square",
+      "conclusion": "The first conjunct requires semiprimality of the square itself.",
+      "definitions": "Natural exponent two computes the square of t, which is the run’s starting value.",
+      "dependencies": "The definition uses natural exponentiation and the preceding existential semiprime predicate.",
+      "hypotheses": "The square condition uses the same t as the two successor conditions.",
+      "nonvacuity": "At the source example t equal to 661949, the two prime factors of the square both equal t.",
+      "quantifiers": "For each natural base t tested, the first value of its run is tested for semiprimality.",
+      "scope_and_credit": "The first comment of A401114 names the square. It uses Seidov’s A179502 convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A base can give a semiprime square without a run, as two gives the prime successor five.",
+      "clause": "run",
+      "conclusion": "The conjunction gives an adjacent triple of semiprimes with the square at its start.",
+      "definitions": "The three inputs are the square and the square plus one and plus two, all in the natural numbers.",
+      "dependencies": "The definition combines three instances of mkSemiprime and standard natural addition.",
+      "hypotheses": "All three tests must hold simultaneously for one and the same base.",
+      "nonvacuity": "The worked example verifies a complete triple for 661949 and another for 661951.",
+      "quantifiers": "One conjunction is asserted for each base at which the run predicate is used.",
+      "scope_and_credit": "The range of three comes from A179502 and the first comment of Karim’s A401114.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fails positivity and the square test. No upper bound is built into mkTwins.",
+      "clause": "paired",
+      "conclusion": "The conjunction expresses exactly the membership rule and introduces no free second base.",
+      "definitions": "mkTwins means positive r and two mkRun calls at exactly the required bases.",
+      "dependencies": "The two uses of the run predicate share the same semiprime definition and arithmetic.",
+      "hypotheses": "Both runs are required and the smaller base must be positive.",
+      "nonvacuity": "The two bases 661949 and 661951 satisfy the rule by the verified original example.",
+      "quantifiers": "Each natural r is tested jointly at r and its fixed translate by two.",
+      "scope_and_credit": "Karim’s A401114 name and first comment impose distance two. Seidov supplies the individual runs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive r the base r plus two is positive and strictly larger than r.",
+      "clause": "second",
+      "conclusion": "The second conjunct recovers semiprimality of all three terms attached to the translated base.",
+      "definitions": "Applying mkRun to r plus two starts the second triple at the square of r plus two.",
+      "dependencies": "The argument of mkRun is computed by natural addition on the same r as the first base.",
+      "hypotheses": "The second triple is required in addition to the run at r with no relaxed condition.",
+      "nonvacuity": "The translated base 661951 in the original example gives three explicit semiprime values.",
+      "quantifiers": "For every tested r there is a required run at the uniquely determined base r plus two.",
+      "scope_and_credit": "The first A401114 comment explicitly specifies the square of r plus two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound may be zero or exceed the last listed value by any amount, so a single printed witness is insufficient.",
+      "clause": "unbounded",
+      "conclusion": "The target expresses exactly a positive answer to the question about an infinite set of qualifying bases.",
+      "definitions": "A subset of the natural numbers is infinite if and only if it is unbounded above.",
+      "dependencies": "Only natural order and the source membership predicate are needed to state the target.",
+      "hypotheses": "Each witness must meet both three-term semiprime runs for the common base and its translate.",
+      "nonvacuity": "The existing example witnesses some finite bounds, while the unrestricted existence still requires proof.",
+      "quantifiers": "For each natural bound, a possibly different natural member strictly above it must exist.",
+      "scope_and_credit": "The question appears in Karim’s second revision and remains in revision seven. The A398403 question pairs different bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c1a6ac78ad0a4d566d2a32f62edc85eddf53ba371f5c61d56dd7f752d58181e",
+  "repository": "lean4human/L4H-20261226-001242-9C0F-MottaquiTwinRunInfinitude",
+  "reviewer_operation": "site-review-ZO4KJP3XPVsv2nI5oI6eSKgntOjWYbgn_T2fEs8-NIA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses retain the square, three consecutive inputs, the positive base and its translate by two, and the unknown infinitude statement. Unbounded existence over the naturals expresses the whole question without any finite cutoff or substituted pairing.",
+  "source_digest": "ba8d6606c0de8f3f9c59a2a514637b26f9c53175c5c62dd5bf6dba331834e539",
+  "target_id": "proposition"
+}
